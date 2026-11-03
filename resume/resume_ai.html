@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Aashish Thapa Magar — AI/ML Engineer Résumé</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ATS-friendly: one column, standard headings, real text, no tables or
+     side-by-side boxes, links that never break across lines. */
+  html, body { height: auto; }
+  @page { size: Letter; margin: 0.35in 0.5in 0.3in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 8.7pt; line-height: 1.32; color: #14161c; hyphens: manual; overflow-wrap: normal; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; padding-bottom: 6px; border-bottom: 2.2px solid #14161c; }
+  h1 { margin: 0; font-size: 24pt; font-weight: 800; letter-spacing: 0.04em; line-height: 1.05; }
+  .role { margin-top: 3px; font-size: 10pt; font-weight: 700; color: #b2761a; }
+  .contact { margin-top: 3px; font-size: 8.4pt; color: #444a58; }
+  .contact span { white-space: nowrap; }
+  .contact span + span::before { content: "|"; margin: 0 6px; color: #9aa0ae; }
+  .auth { margin-top: 2px; font-size: 8.2pt; color: #444a58; }
+  h2 { margin: 8px 0 3px; padding-bottom: 2px; font-size: 9.4pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #14161c; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .date { white-space: nowrap; font-size: 8.2pt; color: #444a58; }
+  .item { margin-top: 5px; }
+  .title { font-weight: 700; font-size: 9.3pt; }
+  .tech { font-weight: 400; color: #5c6272; font-size: 8.3pt; }
+  .nowrap { white-space: nowrap; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: 1.5px 0; }
+  .skills p { margin: 1.5px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aashish Thapa Magar</h1>
+  <div class="role">AI / Machine Learning Engineer</div>
+  <div class="contact"><span>Irving, TX</span><span>870-790-7590</span><span>aashishthapa700@gmail.com</span></div>
+  <div class="contact"><span>linkedin.com/in/aashish-thapa-magar-09689a341</span><span>github.com/AashishThapaMagar</span></div>
+  <div class="auth">Work authorization: F-1 OPT (EAD applied), eligible for 24-month STEM OPT extension · Open to relocation and remote</div>
+</header>
+
+<h2>Summary</h2>
+<p>AI/ML engineer and computer science senior at the University of North Texas (GPA 3.66, graduating December 2026) who takes models from data to deployed product. Fine-tuned a YOLO computer vision model to 0.95 mAP@50, built the LLM and computer vision tagging pipeline behind MYRA (UNT Senior Design Award), and shipped Python generative AI pipelines (text-to-speech, image generation) in a released game. Two years of industry experience. Seeking AI/ML engineer new-grad roles starting January 2027.</p>
+
+<h2>Education</h2>
+<div class="row"><div class="title">B.S. Computer Science, University of North Texas, Denton, TX</div><div class="date">Dec 2026</div></div>
+<p>GPA 3.66 / 4.0 · UNT Senior Design Award (2026)</p>
+<div class="row" style="margin-top:2px"><div class="title">A.S., Dallas College, Dallas, TX</div><div class="date">May 2024</div></div>
+
+<h2>Experience</h2>
+<div class="row"><div class="title">Software Developer Intern, Visa Success Connect Pvt. Ltd., Kathmandu, Nepal</div><div class="date">Jan 2021 – Jan 2023</div></div>
+<ul>
+  <li>Built and maintained backend services in Python and Java that streamlined client data management.</li>
+  <li>Shipped full-stack web features with a cross-functional team, lifting client engagement by 25%.</li>
+  <li>Debugged and optimized legacy codebases, cutting system errors by 15%.</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="row"><div class="title">MYRA: AI Wardrobe Assistant (UNT Senior Design Award) <span class="tech">| Python, FastAPI, LLM, Computer Vision, MongoDB</span></div><div class="date">2026</div></div>
+  <ul>
+    <li>Won the UNT Senior Design Award (four-person team) for an app that digitizes wardrobes and plans outfits from weather and calendar data.</li>
+    <li>Built the computer vision and LLM clothing-tagging pipeline that automatically categorizes user uploads, served through a FastAPI backend to a React Native app with results stored in MongoDB.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><div class="title">Soccer Video Understanding <span class="tech">| Python, PyTorch, YOLO, OpenCV, Llama 3.2 (Ollama)</span></div><div class="date">2025</div></div>
+  <ul>
+    <li>Fine-tuned a YOLO object detection model on a 372-image custom dataset, reaching 0.95 mAP@50 for players (0.66 overall) at about 20 ms per frame on a GTX 1650.</li>
+    <li>Added a local Llama 3.2 LLM layer (Ollama) answering natural-language questions over a per-second match event timeline.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><div class="title">FlashFlood Watch: Real-Time Early-Warning System <span class="tech">| Python, FastAPI, SQLite, APScheduler, Leaflet</span></div><div class="date">2026</div></div>
+  <ul>
+    <li>Built a real-time data pipeline that polls USGS and Nepal DHM stream gauges and raises WATCH, WARNING and EMERGENCY alerts from water level and rate of rise.</li>
+    <li>Added CAP 1.2 alert export, a FastAPI and Leaflet dashboard and an authenticated manual-alert endpoint; deployed on Render with CI tests in GitHub Actions.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><div class="title">Who Won?: 3D Fighting Game, released on itch.io <span class="tech">| Godot 4, Python, Generative AI APIs</span></div><div class="date">2026</div></div>
+  <ul>
+    <li>Built Python pipelines on generative AI APIs: ElevenLabs text-to-speech narration in Nepali and English, and Runway image generation for story art, with caching so no request is paid for twice.</li>
+    <li>Designed AI opponents and a seven-fighter combat system; 88 automated test suites cover combat, UI and story flow.</li>
+  </ul>
+</div>
+<p class="item"><strong>Also built:</strong> Mantix (Next.js storefront with fal.ai generative virtual try-on, live on Vercel); Echoes (React/Express app generating cinematic video with Kling AI); UNT Degree Audit (student portal with an AI advisor).</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><strong>AI / ML:</strong> PyTorch, YOLO, OpenCV, Computer Vision, Object Detection, Large Language Models (LLMs), Llama, Ollama, Generative AI, Prompt Engineering, Text-to-Speech</p>
+  <p><strong>Languages:</strong> Python, Java, SQL, TypeScript, JavaScript, C, C++</p>
+  <p><strong>Backend and Data:</strong> FastAPI, Django, Node.js, Express, REST APIs, MongoDB, SQLite, APScheduler</p>
+  <p><strong>Frontend:</strong> React, Next.js, React Native</p>
+  <p><strong>Tools and DevOps:</strong> Git, GitHub, GitHub Actions (CI/CD), Linux, WSL2, Render, Vercel</p>
+</div>
+
+<h2>Awards</h2>
+<p>Golden Lion International Film Festival, Best Micro Short Film, <em>The Wait</em> (2026) · CKF International Film Festival and Lift-Off Filmmaker Sessions Vol. 11, Official Selections</p>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Aashish Thapa Magar — Game Developer Résumé</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ATS-friendly: one column, standard headings, real text, no tables or
+     side-by-side boxes, links that never break across lines. */
+  html, body { height: auto; }
+  @page { size: Letter; margin: 0.35in 0.5in 0.3in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 8.7pt; line-height: 1.32; color: #14161c; hyphens: manual; overflow-wrap: normal; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; padding-bottom: 6px; border-bottom: 2.2px solid #14161c; }
+  h1 { margin: 0; font-size: 24pt; font-weight: 800; letter-spacing: 0.04em; line-height: 1.05; }
+  .role { margin-top: 3px; font-size: 10pt; font-weight: 700; color: #b2761a; }
+  .contact { margin-top: 3px; font-size: 8.4pt; color: #444a58; }
+  .contact span { white-space: nowrap; }
+  .contact span + span::before { content: "|"; margin: 0 6px; color: #9aa0ae; }
+  .auth { margin-top: 2px; font-size: 8.2pt; color: #444a58; }
+  h2 { margin: 8px 0 3px; padding-bottom: 2px; font-size: 9.4pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid #14161c; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .date { white-space: nowrap; font-size: 8.2pt; color: #444a58; }
+  .item { margin-top: 5px; }
+  .title { font-weight: 700; font-size: 9.3pt; }
+  .tech { font-weight: 400; color: #5c6272; font-size: 8.3pt; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: 1.5px 0; }
+  .skills p { margin: 1.5px 0; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aashish Thapa Magar</h1>
+  <div class="role">Game Developer · Gameplay and Tools Programmer</div>
+  <div class="contact"><span>Irving, TX</span><span>870-790-7590</span><span>aashishthapa700@gmail.com</span></div>
+  <div class="contact"><span>aananda-games.itch.io/who-won</span><span>linkedin.com/in/aashish-thapa-magar-09689a341</span><span>github.com/AashishThapaMagar</span></div>
+  <div class="auth">Work authorization: F-1 OPT (EAD applied), eligible for 24-month STEM OPT extension · Open to relocation and remote</div>
+</header>
+
+<h2>Summary</h2>
+<p>Game developer and computer science senior at the University of North Texas (GPA 3.66, graduating December 2026) who designed, programmed and released a complete 3D fighting game, Who Won?, on itch.io for Windows and Android. Strong in gameplay programming (combat systems, hit detection, AI opponents, cameras), tools programming in Python and engine performance on low-end hardware, with award-winning film work behind its cinematic story mode. Two years of industry experience as a software developer intern. Seeking game developer, gameplay programmer and tools programmer new-grad roles starting January 2027.</p>
+
+<h2>Education</h2>
+<div class="row"><div class="title">B.S. Computer Science, University of North Texas, Denton, TX</div><div class="date">Dec 2026</div></div>
+<p>GPA 3.66 / 4.0 · UNT Senior Design Award (2026)</p>
+<div class="row" style="margin-top:2px"><div class="title">A.S., Dallas College, Dallas, TX</div><div class="date">May 2024</div></div>
+
+<h2>Game Projects</h2>
+<div class="item">
+  <div class="row"><div class="title">Who Won?: 3D Fighting Game, released free on itch.io (Windows, Android) <span class="tech">| Godot 4, GDScript, Python, Blender</span></div><div class="date">2026</div></div>
+  <ul>
+    <li>Designed and programmed a seven-fighter 3D fighting game: four-button combo system, per-fighter move tables, frame-timed hit detection and blocking, super moves, AI opponents, local two-player with keyboard and controllers, and slow-motion knockout replays.</li>
+    <li>Built a cinematic story mode: a black-and-white picture film with an animated camera (long-lens, crash zoom, Dutch tilt, handheld), custom film-grade shaders and voice narration in Nepali and English.</li>
+    <li>Wrote Python tools pipelines: character rigging onto a shared skeleton, baking animated fighters for export, ElevenLabs <span class="nowrap">text-to-speech</span> and Runway image generation with caching, and an automated trailer cut with FFmpeg.</li>
+    <li>Optimized for integrated graphics and phones: doubled the frame rate (about 25 to 50 FPS) by replacing MSAA with FXAA and simplifying scenery, and cut the Windows build from 1.18 GB to 734 MB by shipping only baked assets.</li>
+    <li>Kept the game stable with 88 automated test suites covering combat, input, UI, localization and story flow.</li>
+  </ul>
+</div>
+
+<h2>Experience</h2>
+<div class="row"><div class="title">Software Developer Intern, Visa Success Connect Pvt. Ltd., Kathmandu, Nepal</div><div class="date">Jan 2021 – Jan 2023</div></div>
+<ul>
+  <li>Built and maintained backend services in Python and Java that streamlined client data management.</li>
+  <li>Shipped full-stack web features with a cross-functional team, lifting client engagement by 25%.</li>
+  <li>Debugged and optimized legacy codebases, cutting system errors by 15%.</li>
+</ul>
+
+<h2>Other Projects</h2>
+<div class="item">
+  <div class="row"><div class="title">Soccer Video Understanding <span class="tech">| Python, PyTorch, YOLO, OpenCV</span></div><div class="date">2025</div></div>
+  <ul><li>Fine-tuned a YOLO model to 0.95 mAP@50 for players at about 20 ms per frame, with a local Llama 3.2 layer answering questions about the match timeline.</li></ul>
+</div>
+<div class="item">
+  <div class="row"><div class="title">MYRA: AI Wardrobe Assistant (UNT Senior Design Award) <span class="tech">| Python, FastAPI, React Native</span></div><div class="date">2026</div></div>
+  <ul><li>Built the computer vision and LLM clothing-tagging pipeline for an award-winning four-person senior design app.</li></ul>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><strong>Game Development:</strong> Godot 4, GDScript, Gameplay Programming, Combat Systems, Game AI, Animation State Machines, Camera Systems, Shaders (Godot Shading Language), Game Physics, Localization, Performance Profiling and Optimization</p>
+  <p><strong>Languages:</strong> C++, C, Python, Java, GDScript, SQL, TypeScript, JavaScript</p>
+  <p><strong>Tools and Pipelines:</strong> Blender, FFmpeg, Git, GitHub, GitHub Actions (CI), Android export, DaVinci Resolve</p>
+  <p><strong>AI:</strong> PyTorch, YOLO, OpenCV, LLMs, Generative AI APIs (ElevenLabs, Runway)</p>
+</div>
+
+<h2>Awards</h2>
+<p>Golden Lion International Film Festival, Best Micro Short Film, <em>The Wait</em> (2026) · CKF International Film Festival and Lift-Off Filmmaker Sessions Vol. 11, Official Selections</p>
+</body>
+</html>
