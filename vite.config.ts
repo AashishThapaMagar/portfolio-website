@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      // The current site and the "frontier" redesign, side by side.
-      input: { main: 'index.html', frontier: 'frontier.html' },
+      // The arena (home page), the classic site and the "frontier" redesign.
+      input: { main: 'index.html', classic: 'classic.html', frontier: 'frontier.html' },
     },
   },
 })
