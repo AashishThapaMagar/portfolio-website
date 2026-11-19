@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Pause, Play, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { game } from "../data";
 import { ArrowLink } from "./Hero";
 import { GithubIcon, Reveal, SectionHead } from "./ui";
@@ -8,15 +8,31 @@ import { GithubIcon, Reveal, SectionHead } from "./ui";
 /** The headline project: the game, shown like a film release. */
 export function Showcase() {
   const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
+  const reduce = useReducedMotion();
+  const [playing, setPlaying] = useState(false);
+  const close = useRef<HTMLButtonElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (open === null) return;
+    previousFocus.current = document.activeElement as HTMLElement;
+    close.current?.focus();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+      previousFocus.current?.focus();
+    };
+  }, [open]);
+
+  useEffect(() => { if (reduce) video.current?.pause(); }, [reduce]);
 
   const toggle = () => {
     const v = video.current;
     if (!v) return;
     if (v.paused) {
-      void v.play();
-      setPlaying(true);
+      void v.play().catch(() => setPlaying(false));
     } else {
       v.pause();
       setPlaying(false);
@@ -31,7 +47,7 @@ export function Showcase() {
         title={
           <>
             <span className="gold">Who Won?</span>
-            <br />a fighting game, built from zero.
+            <br />combat, tools and cinematic storytelling.
           </>
         }
         lede={game.summary}
@@ -44,7 +60,9 @@ export function Showcase() {
               ref={video}
               src="/media/who-won-reel.mp4"
               poster="/media/who-won-reel-poster.webp"
-              autoPlay
+              autoPlay={!reduce}
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
               muted
               loop
               playsInline
@@ -103,7 +121,10 @@ export function Showcase() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(null)}
-            onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setOpen(null);
+              if (e.key === "Tab") { e.preventDefault(); close.current?.focus(); }
+            }}
           >
             <motion.img
               src={game.shots[open].src}
@@ -112,13 +133,14 @@ export function Showcase() {
               animate={{ scale: 1 }}
               exit={{ scale: 0.94 }}
             />
-            <button className="lightbox-close" aria-label="Close" onClick={() => setOpen(null)}>
+            <button ref={close} className="lightbox-close" aria-label="Close" onClick={() => setOpen(null)}>
               <X size={22} />
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
+      <p className="showcase-foot">*Triangle reduction applies to 10 Ananta cinematic scenery assets, not the entire game.</p>
       <p className="showcase-foot">
         <ArrowLink href={game.repo}>Source, pipeline tools and tests on GitHub</ArrowLink>
       </p>

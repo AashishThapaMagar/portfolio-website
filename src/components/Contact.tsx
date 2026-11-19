@@ -28,8 +28,7 @@ export function Contact() {
           Let&rsquo;s make something <span className="gold">people remember.</span>
         </h2>
         <p className="lede">
-          I&rsquo;m looking for software engineering, backend and AI internships and new-grad roles starting 2026. If
-          you&rsquo;re building something ambitious, I&rsquo;d love to hear about it.
+          I&rsquo;m graduating in December 2026 and seeking new-graduate software engineering, applied AI, and gameplay/tools roles. Based in Irving, Texas, and open to relocation.
         </p>
       </Reveal>
 
@@ -40,7 +39,10 @@ export function Contact() {
           {copied ? null : <Copy size={15} className="dim" />}
         </button>
         <a className="btn ghost big" href={profile.resume} target="_blank" rel="noreferrer">
-          <Download size={18} /> Résumé (PDF)
+          <Download size={18} /> Software &amp; AI resume
+        </a>
+        <a className="btn ghost big" href={profile.gameResume} target="_blank" rel="noreferrer">
+          <Download size={18} /> Gameplay &amp; tools resume
         </a>
       </Reveal>
 

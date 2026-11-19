@@ -73,7 +73,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Software engineer · AI builder · Filmmaker
+            Software engineer · Game developer · Filmmaker
           </motion.p>
 
           <motion.h1
@@ -101,8 +101,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65 }}
           >
-            Computer science senior at UNT with two years of industry experience. I built the AI tagging pipeline for an
-            award-winning capstone, made a seven-fighter 3D game from scratch, and direct short films that win festivals.
+            UNT computer science senior, graduating December 2026. Two years as a software developer intern, an award-winning AI capstone, and a seven-fighter 3D game. Explore my engineering work or try the playable portfolio.
           </motion.p>
 
           <motion.div
@@ -112,7 +111,7 @@ export function Hero() {
             transition={{ delay: 0.8 }}
           >
             <a className="btn primary" href="#game">
-              Watch the reel <ArrowDown size={16} />
+              Explore my work <ArrowDown size={16} />
             </a>
             <a className="btn ghost" href="/play/">
               Play my portfolio <ArrowUpRight size={16} />
@@ -154,7 +153,7 @@ export function Hero() {
       </div>
 
       <div className="hero-bar bottom" aria-hidden="true">
-        <span>OPEN TO INTERNSHIPS &amp; NEW-GRAD ROLES</span>
+        <span>SEEKING SOFTWARE &amp; GAME DEVELOPMENT NEW-GRAD ROLES</span>
         <span className="scroll-cue">
           SCROLL <ArrowDown size={13} />
         </span>

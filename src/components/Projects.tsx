@@ -83,15 +83,14 @@ export function Projects() {
             Things I built to <span className="gold">solve real problems.</span>
           </>
         }
-        lede="From a flood-warning system for Nepal to an AI wardrobe that won Senior Design. Each one shipped, runs, and has code you can read."
+        lede="Applied AI, full-stack applications and public-data prototypes. Explore the implementation, my contribution and the limits behind each project."
       />
 
-      <div className="filters" role="tablist" aria-label="Filter projects">
+      <div className="filters" role="group" aria-label="Filter projects">
         {filters.map((f) => (
           <button
             key={f}
-            role="tab"
-            aria-selected={filter === f}
+            aria-pressed={filter === f}
             className={filter === f ? "on" : ""}
             onClick={() => setFilter(f)}
           >

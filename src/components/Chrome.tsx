@@ -64,7 +64,7 @@ export function Nav() {
         <span className="brand-name">Aashish Thapa Magar</span>
       </a>
 
-      <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Primary">
+      <nav id="primary-navigation" className={`nav-links ${open ? "open" : ""}`} aria-label="Primary">
         {links.map((l) => (
           <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
             {l.label}
@@ -75,7 +75,7 @@ export function Nav() {
         </a>
       </nav>
 
-      <button className="nav-toggle" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-expanded={open}>
+      <button className="nav-toggle" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu" aria-controls="primary-navigation" aria-expanded={open}>
         {open ? <X size={22} /> : <Menu size={22} />}
       </button>
     </header>

@@ -1,6 +1,7 @@
 import { Nav, ScrollBar, Spotlight } from "./components/Chrome";
 import { Contact, Footer } from "./components/Contact";
 import { Hero, Stats, Ticker } from "./components/Hero";
+import { CareerPaths } from "./components/CareerPaths";
 import { Projects } from "./components/Projects";
 import { Showcase } from "./components/Showcase";
 import { Skills, Story } from "./components/Story";
@@ -19,6 +20,7 @@ export default function App() {
         <Hero />
         <Ticker />
         <Stats />
+        <CareerPaths />
         <Showcase />
         <Projects />
         <Story />

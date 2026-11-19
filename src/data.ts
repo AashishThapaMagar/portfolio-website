@@ -4,7 +4,8 @@ export const profile = {
   github: "https://github.com/AashishThapaMagar",
   linkedin: "https://www.linkedin.com/in/aashish-thapa-magar-09689a341/",
   location: "Irving, Texas",
-  resume: "/Aashish_Thapa_Magar_Resume.pdf",
+  resume: "/Aashish_Thapa_Magar_Software_Resume.pdf",
+  gameResume: "/Aashish_Thapa_Magar_Gameplay_Resume.pdf",
   roles: [
     "backend services that hold up.",
     "AI products people can use.",
@@ -15,7 +16,7 @@ export const profile = {
 
 export const stats = [
   { value: 3.66, decimals: 2, label: "GPA at UNT", note: "B.S. Computer Science, Dec 2026" },
-  { value: 6, decimals: 0, label: "Projects shipped", note: "AI, full-stack, game and civic tech" },
+  { value: 6, decimals: 0, label: "Selected projects", note: "AI, full-stack, game and civic tech" },
   { value: 2, decimals: 0, label: "Years in industry", note: "Developer intern, Python and Java" },
   { value: 2, decimals: 0, label: "Awards won", note: "Senior Design and a film festival" },
 ];
@@ -31,18 +32,18 @@ export const game = {
   tagline: "A 3D fighting game from Nepal's streets to the ring.",
   repo: "https://github.com/AashishThapaMagar/Who-Won",
   summary:
-    "A fighting game I designed and built end to end: seven playable fighters, Tekken-style four-button combos, a cinematic story mode set in Nepal, and a custom pipeline that turns AI-generated characters into fully rigged, animated fighters.",
+    "A Nepal-inspired 3D fighting game with seven playable fighters. My work spans combat logic, opponent AI, local multiplayer, replays, cinematic story flow, and tools for integrating generated models and third-party animations.",
   points: [
     "Four-button combat (left/right punch, left/right kick) with per-fighter move tables, strings, launchers, finishers and frame-timed hit detection.",
-    "Python + Blender pipeline: auto-rigs characters onto a shared skeleton, cleans skin weights, closes fists and exports T-poses for Mixamo animation packs.",
+    "Python + Blender tooling for skeleton retargeting, skin-weight cleanup, hand poses, and animation baking before Godot import.",
     "Profiled the renderer on integrated graphics and doubled the frame rate, from about 25 to 50 FPS, by trading MSAA for FXAA and simplifying scenery.",
-    "29 automated test suites cover combat, combos, UI flow, story mode and the arenas.",
+    "Automated regression coverage for combat, combos, input, UI flow and story progression. Optimized 10 cinematic scenery assets from 8.38M to 233K triangles (97.2% fewer).",
   ],
   facts: [
     { value: "7", label: "fighters" },
     { value: "4", label: "button combos" },
-    { value: "50", label: "FPS on integrated GPU" },
-    { value: "29", label: "test suites" },
+    { value: "2", label: "local players" },
+    { value: "97.2%", label: "fewer scenery triangles*" },
   ],
   stack: ["Godot 4", "GDScript", "Blender", "Python", "Mixamo", "Git"],
   shots: [
@@ -89,7 +90,7 @@ export const projects: Project[] = [
     kind: "Civic tech",
     year: "2026",
     blurb:
-      "A real-time flash-flood early-warning system on free public data. Alerts fire on how fast a river is rising, not only how high it is.",
+      "A flood-monitoring prototype using public river-gauge data from Nepal and the U.S. It combines water level and rate of rise in an explorable dashboard.",
     highlights: [
       "Polls USGS and Nepal DHM gauges; WATCH, WARNING and EMERGENCY levels from stage and rate of rise.",
       "Exports CAP 1.2 alerts and ships a FastAPI + Leaflet dashboard with an authorized manual-alert endpoint.",
@@ -145,7 +146,7 @@ export const projects: Project[] = [
     kind: "Full-stack",
     year: "2026",
     blurb:
-      "A student-built proposal to modernize degree audits for UNT's 46,000+ students: a visual player card, an AI advisor and a MyUNT portal mockup.",
+      "An independent degree-audit concept: visual progress tracking, an AI advising interface and downloadable summaries. A student prototype, unaffiliated with the official UNT portal.",
     highlights: ["From weekend prototype to advising workspace with notes and downloadable summaries."],
     stack: ["JavaScript", "HTML/CSS", "Claude API"],
     links: [{ label: "Code", href: "https://github.com/AashishThapaMagar/UNT-degree-audit" }],
@@ -161,8 +162,8 @@ export const experience = [
     dates: "Jan 2021 – Jan 2023",
     points: [
       "Built and maintained backend services in Python and Java that streamlined client data management.",
-      "Shipped full-stack web features with a cross-functional team, lifting client engagement by 25%.",
-      "Debugged and optimized legacy code, cutting system errors by 15%.",
+      "Collaborated with a cross-functional team to build and maintain full-stack web features.",
+      "Debugged legacy code and resolved errors across existing services.",
     ],
   },
 ];
