@@ -10,20 +10,21 @@ export const profile = {
     "backend services that hold up.",
     "AI products people can use.",
     "3D games with real combat.",
+    "open roads across Nepal's hills.",
     "cinematic stories on screen.",
   ],
 };
 
 export const stats = [
   { value: 3.66, decimals: 2, label: "GPA at UNT", note: "B.S. Computer Science, Dec 2026" },
-  { value: 6, decimals: 0, label: "Selected projects", note: "AI, full-stack, game and civic tech" },
+  { value: 8, decimals: 0, label: "Selected projects", note: "Games, AI, full-stack and civic tech" },
   { value: 2, decimals: 0, label: "Years in industry", note: "Developer intern, Python and Java" },
   { value: 2, decimals: 0, label: "Awards won", note: "Senior Design and a film festival" },
 ];
 
 export const techTicker = [
   "Python", "FastAPI", "Django", "Java", "TypeScript", "React", "Next.js", "React Native",
-  "Node.js", "MongoDB", "PyTorch", "YOLO", "OpenCV", "LLMs", "Godot", "Blender", "GDScript",
+  "Node.js", "MongoDB", "PyTorch", "YOLO", "OpenCV", "LLMs", "Unity", "C#", "HLSL", "Godot", "Blender", "GDScript",
   "SQLite", "Git", "Linux", "Vercel", "DaVinci Resolve",
 ];
 
@@ -56,7 +57,7 @@ export const game = {
 
 export type Project = {
   title: string;
-  kind: "AI" | "Full-stack" | "Civic tech";
+  kind: "Game" | "AI" | "Full-stack" | "Civic tech";
   year: string;
   blurb: string;
   highlights: string[];
@@ -68,6 +69,40 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    title: "Yatra — Open-World Driving in Nepal",
+    kind: "Game",
+    year: "2026",
+    blurb:
+      "A cinematic driving game on the real road from Kathmandu to Hetauda over Kulekhani, in a hand-painted look. Drive a hill jeep, bus, tempo, rally car or old motorbike through seven towns, or race friends online.",
+    highlights: [
+      "36 km of the real road built from OpenStreetMap and Copernicus 30 m elevation data at half scale: hairpins, the Kulekhani reservoir, terraced hills and the Himalaya on the horizon.",
+      "Online races for up to five drivers over a UDP host-and-join-code protocol I wrote: grid starts, live standings, car-to-car collisions and checkpoint restarts. Android build with touch controls.",
+      "Eight vehicles with arcade physics and real crashes (dents, debris, thrown riders); villagers with errands, footpaths and poses baked from rigged models in Blender; 30+ fps across the full route with instanced tree LODs.",
+    ],
+    stack: ["Unity 6", "C#", "URP", "HLSL", "Blender", "Python", "OpenStreetMap"],
+    links: [],
+    image: "/media/yatra-kulekhani.webp",
+    featured: true,
+    accent: "#7fd1b9",
+  },
+  {
+    title: "Gadi — A Story Game from Old Nepal",
+    kind: "Game",
+    year: "2026",
+    blurb:
+      "A 2.5D action story: a herd boy sees an army across the river and runs to warn the fort, and years later crosses the hills to defend a mountain clan through one long night.",
+    highlights: [
+      "Five playable chapters in Unity 6: stealth takedowns, khukuri and bow combat read from the blade's glint, and village games like Bagh-Chal and Chhoi Dum.",
+      "Shared world systems: one wind through trees, mist and bridges, rain that comes and goes as weather, and footsteps that carry differently on stone, wood and water.",
+      "Windows early-access build packaged for itch.io (free, with donations) with a 40-second trailer.",
+    ],
+    stack: ["Unity 6", "C#", "Blender", "Python", "ElevenLabs"],
+    links: [{ label: "Trailer", href: "/media/gadi-trailer.mp4" }],
+    image: "/media/gadi-jholunge_pul.webp",
+    featured: true,
+    accent: "#e0894a",
+  },
   {
     title: "MYRA — AI Wardrobe Assistant",
     kind: "AI",
@@ -194,10 +229,10 @@ export const festivals = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["Python", "Java", "TypeScript", "JavaScript", "GDScript", "C / C++", "SQL"] },
+  { group: "Languages", items: ["Python", "C#", "Java", "TypeScript", "JavaScript", "GDScript", "C / C++", "SQL"] },
   { group: "Backend & APIs", items: ["FastAPI", "Django", "Node.js", "Express", "REST", "MongoDB", "SQLite"] },
   { group: "Frontend & Mobile", items: ["React", "Next.js", "React Native", "Vite", "HTML / CSS"] },
   { group: "AI & Vision", items: ["YOLO", "OpenCV", "PyTorch", "LLM integration", "Ollama", "Prompt engineering"] },
   { group: "Tools & Platforms", items: ["Git / GitHub", "GitHub Actions", "Linux / WSL2", "Vercel", "Render", "VS Code"] },
-  { group: "Games & Creative", items: ["Godot", "Blender", "Mixamo", "Directing", "DaVinci Resolve", "Colour grading"] },
+  { group: "Games & Creative", items: ["Unity 6 (URP)", "HLSL shaders", "Godot", "Blender", "Mixamo", "Directing", "DaVinci Resolve", "Colour grading"] },
 ];

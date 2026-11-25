@@ -149,8 +149,8 @@ function Hero() {
           </span></span>
         </h1>
         <p className="lede appear appear--soft" style={{ ["--d" as string]: "0.82s" }}>
-          Computer science senior at UNT. I shipped a seven-fighter 3D game from Nepal, an award-winning AI wardrobe and a
-          festival-winning short film.
+          Computer science senior at UNT. I shipped a seven-fighter 3D game from Nepal, a 2.5D story game set in its old
+          hills, an open-world driving game on its real roads, an award-winning AI wardrobe and a festival-winning short film.
         </p>
         <div className="hero-actions">
           <a className="btn btn-solid btn-hero appear appear--btn" href={itch} target="_blank" rel="noreferrer" style={{ ["--d" as string]: "0.96s" }}>
@@ -463,7 +463,7 @@ function Work() {
     <section className="work sec" id="work" data-round="work">
       <div className="sec-inner">
         <p className="kicker">Round 03 — The work</p>
-        <h2 className="display">Seven builds,<br /><em>all shipped.</em></h2>
+        <h2 className="display">Nine builds,<br /><em>three of them games.</em></h2>
       </div>
       <div ref={ref} className="cards sec-inner">
         {cards.map((c, i) => <WorkCard key={c.title} card={c} i={i} n={cards.length} progress={scrollYProgress} />)}

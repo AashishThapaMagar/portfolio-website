@@ -4,7 +4,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { profile, projects, type Project } from "../data";
 import { GithubIcon, SectionHead } from "./ui";
 
-const filters = ["All", "AI", "Full-stack", "Civic tech"] as const;
+const filters = ["All", "Game", "AI", "Full-stack", "Civic tech"] as const;
 type Filter = (typeof filters)[number];
 
 /** Card with a spotlight that tracks the pointer across its surface. */
@@ -83,7 +83,7 @@ export function Projects() {
             Things I built to <span className="gold">solve real problems.</span>
           </>
         }
-        lede="Applied AI, full-stack applications and public-data prototypes. Explore the implementation, my contribution and the limits behind each project."
+        lede="Games from Nepal, applied AI, full-stack applications and public-data prototypes. Explore the implementation, my contribution and the limits behind each project."
       />
 
       <div className="filters" role="group" aria-label="Filter projects">
@@ -109,7 +109,7 @@ export function Projects() {
           <a className="more-card" href={profile.github} target="_blank" rel="noreferrer">
             <GithubIcon size={30} />
             <strong>More on GitHub</strong>
-            <span>Every project here is open source. See the rest of what I&rsquo;m building.</span>
+            <span>The apps and AI projects here are open source. See the rest of what I&rsquo;m building.</span>
             <ArrowUpRight size={22} />
           </a>
         ) : null}

@@ -240,13 +240,14 @@ function MakingOf() {
 
 function Work() {
   const kindBadge = (title: string, links: { label: string }[]) =>
-    title.includes("MYRA") ? "Award" : links.some((l) => /live/i.test(l.label)) ? "Live" : "Code";
+    title.includes("MYRA") ? "Award" : title.startsWith("Yatra") ? "In development" : title.startsWith("Gadi") ? "Early access"
+      : links.some((l) => /live/i.test(l.label)) ? "Live" : "Code";
   return (
     <section id="work" className="section wrap">
       <ChapterCard id="work" />
       <Reveal>
-        <h2>Six builds, <em>in frame</em></h2>
-        <p className="intro">Applied AI, full-stack products and civic tech, each with its code open.</p>
+        <h2>Eight builds, <em>in frame</em></h2>
+        <p className="intro">Two more games from Nepal, then applied AI, full-stack products and civic tech.</p>
       </Reveal>
       <div className="cards">
         {projects.map((p, i) => (
