@@ -7,6 +7,7 @@ export const trailer = { src: "/frontier/trailer.mp4", poster: "/frontier/traile
 export const resumes = {
   ai: "/Aashish_Thapa_Magar_Resume_AI.pdf",
   game: "/Aashish_Thapa_Magar_Resume_GAME.pdf",
+  gameLetter: "/Aashish_Thapa_Magar_Cover_Letter_GAME.pdf",
 };
 
 // The page plays like a film: an opening, then numbered chapters. The reel

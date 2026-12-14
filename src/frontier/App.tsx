@@ -295,6 +295,7 @@ function Journey() {
           <div className="resume-links">
             <a href={resumes.ai} target="_blank" rel="noreferrer">AI / ML résumé ↓</a>
             <a href={resumes.game} target="_blank" rel="noreferrer">Game dev résumé ↓</a>
+            <a href={resumes.gameLetter} target="_blank" rel="noreferrer">Game dev cover letter ↓</a>
           </div>
         </aside>
         <ol className="stops">
@@ -424,6 +425,7 @@ function Contact() {
         <a href={itch} target="_blank" rel="noreferrer">itch.io ↗</a>
         <a href={resumes.ai} target="_blank" rel="noreferrer">AI résumé ↓</a>
         <a href={resumes.game} target="_blank" rel="noreferrer">Game résumé ↓</a>
+        <a href={resumes.gameLetter} target="_blank" rel="noreferrer">Cover letter ↓</a>
       </div>
     </section>
   );
