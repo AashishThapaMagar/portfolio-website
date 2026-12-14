@@ -8,9 +8,9 @@
   /* ATS-friendly: one column, standard headings, real text, no tables or
      side-by-side boxes, links that never break across lines. */
   html, body { height: auto; }
-  @page { size: Letter; margin: 0.35in 0.5in 0.3in; }
+  @page { size: Letter; margin: 0.3in 0.5in 0.25in; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 8.7pt; line-height: 1.32; color: #14161c; hyphens: manual; overflow-wrap: normal; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 8.4pt; line-height: 1.3; color: #14161c; hyphens: manual; overflow-wrap: normal; }
   a { color: inherit; text-decoration: none; }
   header { text-align: center; padding-bottom: 6px; border-bottom: 2.2px solid #14161c; }
   h1 { margin: 0; font-size: 24pt; font-weight: 800; letter-spacing: 0.04em; line-height: 1.05; }
@@ -42,7 +42,7 @@
 </header>
 
 <h2>Summary</h2>
-<p>Game developer and computer science senior at the University of North Texas (GPA 3.66, graduating December 2026) who designed, programmed and released a complete 3D fighting game, Who Won?, on itch.io for Windows and Android. Strong in gameplay programming (combat systems, hit detection, AI opponents, cameras), tools programming in Python and engine performance on low-end hardware, with award-winning film work behind its cinematic story mode. Two years of industry experience as a software developer intern. Seeking game developer, gameplay programmer and tools programmer new-grad roles starting January 2027.</p>
+<p>Game developer and computer science senior at the University of North Texas (GPA 3.66, graduating December 2026) who designed, programmed and released a complete 3D fighting game, Who Won?, on itch.io for Windows and Android, and building a two-player Everest climb in Unreal Engine 5 and C++. Strong in gameplay programming (combat, co-op systems, AI opponents, cameras), tools programming in Python and engine performance on low-end hardware. Two years of industry experience as a software developer intern. Seeking game developer, gameplay programmer and tools programmer new-grad roles starting January 2027.</p>
 
 <h2>Education</h2>
 <div class="row"><div class="title">B.S. Computer Science, University of North Texas, Denton, TX</div><div class="date">Dec 2026</div></div>
@@ -53,11 +53,25 @@
 <div class="item">
   <div class="row"><div class="title">Who Won?: 3D Fighting Game, released free on itch.io (Windows, Android) <span class="tech">| Godot 4, GDScript, Python, Blender</span></div><div class="date">2026</div></div>
   <ul>
-    <li>Designed and programmed a seven-fighter 3D fighting game: four-button combo system, per-fighter move tables, frame-timed hit detection and blocking, super moves, AI opponents, local two-player with keyboard and controllers, and slow-motion knockout replays.</li>
+    <li>Designed and programmed a seven-fighter 3D fighting game: four-button combo system, per-fighter move tables, frame-timed hit detection and blocking, super moves, AI opponents, local two-player and slow-motion knockout replays.</li>
     <li>Built a cinematic story mode: a black-and-white picture film with an animated camera (long-lens, crash zoom, Dutch tilt, handheld), custom film-grade shaders and voice narration in Nepali and English.</li>
     <li>Wrote Python tools pipelines: character rigging onto a shared skeleton, baking animated fighters for export, ElevenLabs <span class="nowrap">text-to-speech</span> and Runway image generation with caching, and an automated trailer cut with FFmpeg.</li>
     <li>Optimized for integrated graphics and phones: doubled the frame rate (about 25 to 50 FPS) by replacing MSAA with FXAA and simplifying scenery, and cut the Windows build from 1.18 GB to 734 MB by shipping only baked assets.</li>
     <li>Kept the game stable with 88 automated test suites covering combat, input, UI, localization and story flow.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="row"><div class="title">Yatra: Two-Player Everest Climb, in development <span class="tech">| Unreal Engine 5, C++, Python, Blender</span></div><div class="date">2026</div></div>
+  <ul>
+    <li>Programming a split-screen co-op climb from Base Camp to the summit in C++: per-player oxygen, warmth and compass HUDs, a rope gauge between climbers, bracing to catch a partner's fall, ladder balance and ice-axe timing.</li>
+    <li>Generated the mountain in C++ from Copernicus elevation data at real heights to 8,849 m with one-command Python asset pipelines; automated checks play every stretch and a two-player walk, holding 30 FPS on a GTX 1650.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="row"><div class="title">Gadi and Yatra Drive: Story and Driving Games set in Nepal <span class="tech">| Unity 6, C#, URP, HLSL</span></div><div class="date">2026</div></div>
+  <ul>
+    <li>Gadi: a five-chapter 2.5D action story with stealth and khukuri combat (early access). Yatra Drive: 36 km of real road from OpenStreetMap, with online races for five drivers over a UDP protocol I wrote.</li>
   </ul>
 </div>
 
@@ -72,7 +86,7 @@
 <h2>Other Projects</h2>
 <div class="item">
   <div class="row"><div class="title">Soccer Video Understanding <span class="tech">| Python, PyTorch, YOLO, OpenCV</span></div><div class="date">2025</div></div>
-  <ul><li>Fine-tuned a YOLO model to 0.95 mAP@50 for players at about 20 ms per frame, with a local Llama 3.2 layer answering questions about the match timeline.</li></ul>
+  <ul><li>Fine-tuned a YOLO model to 0.95 mAP@50 for players at about 20 ms per frame, with a local Llama 3.2 layer answering match questions.</li></ul>
 </div>
 <div class="item">
   <div class="row"><div class="title">MYRA: AI Wardrobe Assistant (UNT Senior Design Award) <span class="tech">| Python, FastAPI, React Native</span></div><div class="date">2026</div></div>
@@ -81,8 +95,8 @@
 
 <h2>Technical Skills</h2>
 <div class="skills">
-  <p><strong>Game Development:</strong> Godot 4, GDScript, Gameplay Programming, Combat Systems, Game AI, Animation State Machines, Camera Systems, Shaders (Godot Shading Language), Game Physics, Localization, Performance Profiling and Optimization</p>
-  <p><strong>Languages:</strong> C++, C, Python, Java, GDScript, SQL, TypeScript, JavaScript</p>
+  <p><strong>Game Development:</strong> Unreal Engine 5, Unity 6, Godot 4, Gameplay Programming, Co-op and Networked Multiplayer, Combat Systems, Game AI, Camera Systems, Shaders, Procedural Terrain, Performance Optimization</p>
+  <p><strong>Languages:</strong> C++, C#, C, Python, Java, GDScript, SQL, TypeScript, JavaScript</p>
   <p><strong>Tools and Pipelines:</strong> Blender, FFmpeg, Git, GitHub, GitHub Actions (CI), Android export, DaVinci Resolve</p>
   <p><strong>AI:</strong> PyTorch, YOLO, OpenCV, LLMs, Generative AI APIs (ElevenLabs, Runway)</p>
 </div>
