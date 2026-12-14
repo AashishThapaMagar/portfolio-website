@@ -87,6 +87,23 @@ export const projects: Project[] = [
     accent: "#7fd1b9",
   },
   {
+    title: "Yatra — Open-World Driving in Nepal",
+    kind: "Game",
+    year: "2026",
+    blurb:
+      "A cinematic driving game on the real road from Kathmandu to Hetauda over Kulekhani, in a hand-painted look. Drive a hill jeep, bus, tempo, rally car or old motorbike through seven towns, or race friends online.",
+    highlights: [
+      "36 km of the real road built from OpenStreetMap and Copernicus 30 m elevation data at half scale: hairpins, the Kulekhani reservoir, terraced hills and the Himalaya on the horizon.",
+      "Online races for up to five drivers over a UDP host-and-join-code protocol I wrote: grid starts, live standings, car-to-car collisions and checkpoint restarts. Android build with touch controls.",
+      "Eight vehicles with arcade physics and real crashes (dents, debris, thrown riders); villagers with errands, footpaths and poses baked from rigged models in Blender; 30+ fps across the full route with instanced tree LODs.",
+    ],
+    stack: ["Unity 6", "C#", "URP", "HLSL", "Blender", "Python", "OpenStreetMap"],
+    links: [],
+    image: "/media/yatra-kulekhani.webp",
+    featured: true,
+    accent: "#7fd1b9",
+  },
+  {
     title: "Gadi — A Story Game from Old Nepal",
     kind: "Game",
     year: "2026",
