@@ -343,7 +343,13 @@ body:not(.intro-ready) .badge-star, body:not(.intro-ready) .hero h1 em { animati
 /* ------------------------------------------------------------ work */
 
 .work { padding-block: clamp(100px, 14vh, 160px) 40px; background: var(--bg); }
-.work .display { margin-bottom: 64px; }
+.work .display { margin-bottom: 28px; }
+.work-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+.work-filter button { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.72); background: transparent; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 11px 16px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.work-filter button span { margin-left: 6px; opacity: .55; }
+.work-filter button:hover { color: #fff; border-color: rgba(255,255,255,.45); }
+.work-filter button.on { color: #000; background: var(--gold); border-color: var(--gold); }
+.work-filter button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .card-slot { height: 88vh; min-height: 560px; }
 .card-slot:last-child { height: auto; padding-bottom: 12vh; }
 .card {

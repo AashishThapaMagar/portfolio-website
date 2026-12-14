@@ -456,17 +456,44 @@ function WorkCard({ card, i, n, progress }: { card: Card; i: number; n: number; 
   );
 }
 
+const NUMBERS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const KINDS = ["All", ...Array.from(new Set(cards.map((c) => c.kind)))];
+const plural = (k: string) => (k === "All" || k === "AI" || k.endsWith("tech") || k.endsWith("stack") ? k : `${k}s`);
+
 function Work() {
   const ref = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const [kind, setKind] = useState("All");
+  const shown = kind === "All" ? cards : cards.filter((c) => c.kind === kind);
+  const games = shown.filter((c) => c.kind === "Game").length;
+  const count = NUMBERS[shown.length] ?? String(shown.length);
+  const pick = (k: string) => {
+    setKind(k);
+    const y = top.current ? top.current.getBoundingClientRect().top + window.scrollY - 90 : 0;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" });
+  };
   return (
     <section className="work sec" id="work" data-round="work">
-      <div className="sec-inner">
+      <div className="sec-inner" ref={top}>
         <p className="kicker">Round 03 — The work</p>
-        <h2 className="display">Nine builds,<br /><em>three of them games.</em></h2>
+        <h2 className="display">
+          {count} {shown.length === 1 ? "build" : "builds"},<br />
+          <em>{kind === "All" ? `${NUMBERS[games]?.toLowerCase() ?? games} of them games.` : `filed under ${plural(kind)}.`}</em>
+        </h2>
+        <div className="work-filter" role="group" aria-label="Filter projects">
+          {KINDS.map((k) => {
+            const n = k === "All" ? cards.length : cards.filter((c) => c.kind === k).length;
+            return (
+              <button key={k} aria-pressed={kind === k} className={kind === k ? "on" : ""} onClick={() => pick(k)}>
+                {plural(k)} <span>{n}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
-      <div ref={ref} className="cards sec-inner">
-        {cards.map((c, i) => <WorkCard key={c.title} card={c} i={i} n={cards.length} progress={scrollYProgress} />)}
+      <div ref={ref} className="cards sec-inner" key={kind}>
+        {shown.map((c, i) => <WorkCard key={c.title} card={c} i={i} n={shown.length} progress={scrollYProgress} />)}
       </div>
     </section>
   );
