@@ -246,8 +246,8 @@ function Work() {
     <section id="work" className="section wrap">
       <ChapterCard id="work" />
       <Reveal>
-        <h2>Eight builds, <em>in frame</em></h2>
-        <p className="intro">Two more games from Nepal, then applied AI, full-stack products and civic tech.</p>
+        <h2>Nine builds, <em>in frame</em></h2>
+        <p className="intro">Three more games from Nepal, then applied AI, full-stack products and civic tech.</p>
       </Reveal>
       <div className="cards">
         {projects.map((p, i) => (
