@@ -70,19 +70,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Yatra — Open-World Driving in Nepal",
+    title: "Yatra — Two Climbers to the Top of Everest",
     kind: "Game",
     year: "2026",
     blurb:
-      "A cinematic driving game on the real road from Kathmandu to Hetauda over Kulekhani, in a hand-painted look. Drive a hill jeep, bus, tempo, rally car or old motorbike through seven towns, or race friends online.",
+      "A two-player journey in Unreal Engine 5: Syam and Jamuna climb from Everest Base Camp to the summit, side by side in split screen, through the Khumbu Icefall, the Lhotse Face and a night push from the South Col.",
     highlights: [
-      "36 km of the real road built from OpenStreetMap and Copernicus 30 m elevation data at half scale: hairpins, the Kulekhani reservoir, terraced hills and the Himalaya on the horizon.",
-      "Online races for up to five drivers over a UDP host-and-join-code protocol I wrote: grid starts, live standings, car-to-car collisions and checkpoint restarts. Android build with touch controls.",
-      "Eight vehicles with arcade physics and real crashes (dents, debris, thrown riders); villagers with errands, footpaths and poses baked from rigged models in Blender; 30+ fps across the full route with instanced tree LODs.",
+      "Mountain terrain generated in C++ from Copernicus elevation data with real heights all the way to 8,849 m, and assets made by one-command Python pipelines.",
+      "Co-op that matters: each climber has their own oxygen, warmth and compass; a rope gauge on the split-screen seam, braces that catch a teammate's fall, ladder balance and ice-axe timing.",
+      "Gameplay written in C++, with automated checks that play every stretch, the summit photo and a two-player walk, and keep a steady 30 fps on a GTX 1650.",
     ],
-    stack: ["Unity 6", "C#", "URP", "HLSL", "Blender", "Python", "OpenStreetMap"],
+    stack: ["Unreal Engine 5", "C++", "Python", "Blender", "Copernicus DEM", "ElevenLabs"],
     links: [],
-    image: "/media/yatra-kulekhani.webp",
+    image: "/media/yatra-everest.webp",
     featured: true,
     accent: "#7fd1b9",
   },

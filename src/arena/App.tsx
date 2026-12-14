@@ -150,7 +150,7 @@ function Hero() {
         </h1>
         <p className="lede appear appear--soft" style={{ ["--d" as string]: "0.82s" }}>
           Computer science senior at UNT. I shipped a seven-fighter 3D game from Nepal, a 2.5D story game set in its old
-          hills, an open-world driving game on its real roads, an award-winning AI wardrobe and a festival-winning short film.
+          hills, an award-winning AI wardrobe and a festival-winning short film, and I'm building a two-player climb of Everest.
         </p>
         <div className="hero-actions">
           <a className="btn btn-solid btn-hero appear appear--btn" href={itch} target="_blank" rel="noreferrer" style={{ ["--d" as string]: "0.96s" }}>
