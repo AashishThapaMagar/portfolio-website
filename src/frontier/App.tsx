@@ -240,7 +240,7 @@ function MakingOf() {
 
 function Work() {
   const kindBadge = (title: string, links: { label: string }[]) =>
-    title.includes("MYRA") ? "Award" : title.startsWith("Yatra") ? "In development" : title.startsWith("Gadi") ? "Early access"
+    title.includes("MYRA") ? "Award" : title.startsWith("Yatra — Open-World") ? "Online races" : title.startsWith("Yatra") ? "In development" : title.startsWith("Gadi") ? "Early access"
       : links.some((l) => /live/i.test(l.label)) ? "Live" : "Code";
   return (
     <section id="work" className="section wrap">
