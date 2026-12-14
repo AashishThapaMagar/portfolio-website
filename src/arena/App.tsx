@@ -149,16 +149,15 @@ function Hero() {
           </span></span>
         </h1>
         <p className="lede appear appear--soft" style={{ ["--d" as string]: "0.82s" }}>
-          Computer science senior at UNT. I shipped a seven-fighter 3D game from Nepal, a 2.5D story game set in its old
-          hills, an open-world driving game on its real roads, an award-winning AI wardrobe and a festival-winning short film, and I'm building a two-player climb of Everest.
+          I’m Aashish Thapa Magar, a computer science senior at UNT. My latest project brings two players
+          onto the same rope for a climb up Everest.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-solid btn-hero appear appear--btn" href={itch} target="_blank" rel="noreferrer" style={{ ["--d" as string]: "0.96s" }}>
+          <ProjectBrowser />
+          <a className="btn btn-ghost btn-hero appear appear--btn" href={itch} target="_blank" rel="noreferrer" style={{ ["--d" as string]: "0.96s" }}>
             Play Who Won?
           </a>
-          <a className="btn btn-ghost btn-hero appear appear--side" href="#about" style={{ ["--d" as string]: "1.1s" }}>
-            Enter the arena
-          </a>
+
         </div>
       </div>
       <footer className="stats">
@@ -415,6 +414,53 @@ const cards: Card[] = [
   ...projects.map((p) => ({ ...p, highlights: p.highlights.slice(0, 3) })),
 ];
 
+function ProjectBrowser() {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const results = cards.filter(card =>
+    (category === "All" || category === card.kind) &&
+    [card.title, card.blurb, ...card.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+  );
+  return <>
+    <button className="btn btn-solid btn-hero appear appear--btn" aria-haspopup="dialog"
+      style={{ ["--d" as string]: "0.9s" }} onClick={() => modal.current?.showModal()}>
+      Browse projects
+    </button>
+    <dialog ref={modal} className="catalog" aria-labelledby="project-heading">
+      <header>
+        <div>
+          <h2 id="project-heading">Project index</h2>
+          <button onClick={() => modal.current?.close()} aria-label="Close projects">Close ×</button>
+        </div>
+        <input type="search" autoFocus placeholder="Search by title or technology" aria-label="Search projects"
+          value={query} onChange={event => setQuery(event.target.value)} />
+        <div role="group" aria-label="Project category">
+          {["All", ...new Set(cards.map(card => card.kind))].map(kind =>
+            <button key={kind} aria-pressed={category === kind} onClick={() => setCategory(kind)}>{kind}</button>
+          )}
+          <span role="status">{results.length} / {cards.length}</span>
+        </div>
+      </header>
+      <section key={category + query}>
+        {results.length === 0 && <p>No matches. Try a different technology or category.</p>}
+        {results.map(card => <details key={card.title} name="project">
+          <summary>
+            {card.image ? <img loading="lazy" src={card.image} alt="" /> : <b style={{color: card.accent}}>{card.title[0]}</b>}
+            <span><small>{card.kind} · {card.year}</small>{card.title}</span>
+          </summary>
+          <article>
+            <p>{card.blurb}</p>
+            <ul>{card.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+            <small>{card.stack.join(" · ")}</small>
+            {card.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
+          </article>
+        </details>)}
+      </section>
+    </dialog>
+  </>;
+}
+
 function WorkCard({ card, i, n, progress }: { card: Card; i: number; n: number; progress: MotionValue<number> }) {
   const target = 1 - (n - 1 - i) * 0.03;
   const scale = useTransform(progress, [i / n, 1], [1, target]);
@@ -608,7 +654,7 @@ export default function App() {
     let loaded = 0;
     let finished = false;
     const started = performance.now();
-    const floor = reduced() ? 0 : 2400;
+    const floor = reduced() ? 0 : 650;
     let raf = 0;
     const tick = () => {
       const time = Math.min(1, (performance.now() - started) / floor || 1);
@@ -624,7 +670,7 @@ export default function App() {
     };
     raf = requestAnimationFrame(tick);
     // Never hold the page longer than 7 s, even on a slow line.
-    const bail = setTimeout(() => (loaded = 1), 7000);
+    const bail = setTimeout(() => (loaded = 1), 2200);
     let stage: FighterStage | null = null;
     startFighter(canvas.current!, fighterModel, (p) => (loaded = Math.max(loaded, p)))
       .then((s) => {
@@ -645,7 +691,7 @@ export default function App() {
     const map: Record<string, string> = { j: "jab", k: "kick", u: "uppercut", t: "taunt" };
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      if (e.metaKey || e.ctrlKey || e.altKey || target.closest("input,textarea")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || target.closest("input,textarea,dialog")) return;
       const clip = map[e.key.toLowerCase()];
       if (clip) fighter.play(clip);
     };
